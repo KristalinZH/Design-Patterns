@@ -1,85 +1,40 @@
 #include <vector>
 #include <sstream>
 #include <stdexcept>
-#include "FigureRegistration.hpp"
 #include "StringFigureFactory.hpp"
 
-// std::unique_ptr<Figure> StringFigureFactory::create_from_string(const std::string& representation) const {
-//     std::istringstream input(representation);
-
-//     std::string figureType;
-
-//     if (!(input >> figureType)) {
-//         throw std::invalid_argument("Missing figure type");
-//     }
-
-//     double a, b, c;
-
-//     if (figureType == "circle") {
-//         if (!(input >> a)) {
-//             throw std::invalid_argument("Invalid parameters for circle");
-//         }
-
-//         std::string extra;
-//         if (input >> extra) {
-//             throw std::invalid_argument("Too many parameters for circle");
-//         }
-
-//         return std::make_unique<Circle>(a);
-//     }
-
-//     if (figureType == "rectangle") {
-//         if (!(input >> a >> b)) {
-//             throw std::invalid_argument("Invalid parameters for rectangle");
-//         }
-
-//         std::string extra;
-//         if (input >> extra) {
-//             throw std::invalid_argument("Too many parameters for rectangle");
-//         }
-
-//         return std::make_unique<Rectangle>(a, b);
-//     }
-
-//     if (figureType == "triangle") {
-//         if (!(input >> a >> b >> c)) {
-//             throw std::invalid_argument("Invalid parameters for triangle");
-//         }
-
-//         std::string extra;
-//         if (input >> extra) {
-//             throw std::invalid_argument("Too many parameters for triangle");
-//         }
-
-//         return std::make_unique<Triangle>(a, b, c);
-//     }
-
-//     throw std::invalid_argument("Unknown figure type: " + figureType);
-// }
+StringFigureFactory::StringFigureFactory(const FigureCatalog& _catalog) : catalog(_catalog) {}
 
 std::unique_ptr<Figure> StringFigureFactory::create_from_string(const std::string& representation) const {
-    ensure_builtin_figures_registered();
     std::istringstream input(representation);
 
     std::string figure_type;
-
     if (!(input >> figure_type)) {
         throw std::invalid_argument("Empty figure representation");
     }
 
     std::vector<double> parameters;
-    double parameter;
+    std::string token;
 
-    while (input >> parameter) {
-        parameters.push_back(parameter);
+    while (input >> token) {
+        std::istringstream token_stream(token);
+        double value = 0.0;
+
+        if (!(token_stream >> value) || !token_stream.eof()) {
+            throw std::invalid_argument("Invalid figure parameter: " + token);
+        }
+
+        parameters.push_back(value);
     }
 
-    if (!input.eof()) {
-        throw std::invalid_argument("Invalid figure parameters");
+    const FigureCatalog::Descriptor* descriptor = catalog.find(figure_type);
+    if (descriptor == nullptr) {
+        throw std::invalid_argument("Unknown figure type: " + figure_type);
     }
 
-    return FigureRegistry::instance().create_from_string(
-        figure_type,
-        parameters
-    );
+    if (parameters.size() != descriptor->parameter_count) {
+        throw std::invalid_argument("Invalid number of parameters for figure: " + figure_type);
+    }
+
+    return descriptor->creator(parameters);
 }

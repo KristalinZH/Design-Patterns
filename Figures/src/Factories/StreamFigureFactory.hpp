@@ -7,10 +7,15 @@
 
 class StreamFigureFactory : public FigureFactory {
     public:
-        explicit StreamFigureFactory(std::istream& _input);
+        explicit StreamFigureFactory(const FigureCatalog& _catalog, std::istream& _input);
 
         StreamFigureFactory(const StreamFigureFactory&) = delete;
+        StreamFigureFactory& operator=(const StreamFigureFactory&) = delete;
+
         StreamFigureFactory(StreamFigureFactory&&) = delete;
+        StreamFigureFactory& operator=(StreamFigureFactory&&) = delete;
+
+        ~StreamFigureFactory() override = default;
         
         std::unique_ptr<Figure> create() override;
     private:
