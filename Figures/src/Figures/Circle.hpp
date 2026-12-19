@@ -2,9 +2,8 @@
 #define CIRCLE
 
 #include "Figure.hpp"
-#include "StringConvertible.hpp"
 
-class Circle : public Figure, public String_Convertible {
+class Circle : public Figure {
 
     public:
         explicit Circle(const double _radius);

@@ -2,8 +2,9 @@
 #define FIGURE
 
 #include <memory>
+#include "StringConvertible.hpp"
 
-class Figure{
+class Figure : public String_Convertible {
     public:
         virtual std::unique_ptr<Figure> clone() const = 0;
         virtual double perimeter() const = 0;
