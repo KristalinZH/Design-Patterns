@@ -17,15 +17,13 @@ target_sources(
         "FigureTests/TriangleTests.cpp"
         "FactoryTests/StringFigureFactoryTests.cpp"
         "FactoryTests/StreamFigureFactoryTests.cpp"
+        "FactoryTests/FileFigureFactoryTests.cpp"
         "FactoryTests/RandomFigureFactoryTests.cpp"
-        "InputMethodTests/FileMethodTests.cpp"
-        "InputMethodTests/STDINMethodTests.cpp"
-        "InputMethodTests/RandomMethodTests.cpp"
-        "FactoryTests/InputFactoryTests.cpp"
-        "RegistriesTests/FigureRegistryTests.cpp"
-        "RegistriesTests/FigureRegistrationTests.cpp"
-        "RegistriesTests/InputMethodRegistryTests.cpp"
-        "RegistriesTests/InputMethodRegistrationTests.cpp"
+        "RandomGeneratorsTests/Mt19937RandomGeneratorTests.cpp"
+        "FactoryTests/AbstractFigureFactoryTests.cpp"
+        "InputMethodTests/BuiltinInputMethodsTests.cpp"
+        "FigureCatalogTests/FigureCatalogTests.cpp"
+        "FigureCatalogTests/BuiltinFiguresTests.cpp"
 )
 
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)
