@@ -1,0 +1,62 @@
+add_library(labelslib STATIC)
+
+set_target_properties(labelslib PROPERTIES OUTPUT_NAME "labelslib")
+
+target_sources(
+    labelslib
+    PRIVATE
+        "Labels/Label.hpp"
+        "Labels/SimpleLabel.hpp"
+        "Labels/RichLabel.hpp"
+        "Labels/LabelPrinter.hpp"
+        "Transformations/TextTransformation.hpp"
+        "Transformations/CapitalizeTransformation.hpp"
+        "Transformations/LeftTrimTransformation.hpp"
+        "Transformations/RightTrimTransformation.hpp"
+        "Transformations/NormalizeSpaceTransformation.hpp"
+        "Transformations/DecorateTransformation.hpp"
+        "Transformations/CensorTransformation.hpp"
+        "Transformations/ReplaceTransformation.hpp"
+
+        "Labels/SimpleLabel.cpp"
+        "Labels/RichLabel.cpp"
+        "Labels/LabelPrinter.cpp"
+        "Transformations/CapitalizeTransformation.cpp"
+        "Transformations/LeftTrimTransformation.cpp"
+        "Transformations/RightTrimTransformation.cpp"
+        "Transformations/NormalizeSpaceTransformation.cpp"
+        "Transformations/DecorateTransformation.cpp"
+        "Transformations/CensorTransformation.cpp"
+        "Transformations/ReplaceTransformation.cpp"
+)
+
+target_include_directories(
+    labelslib
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+
+target_link_libraries(
+    labelslib
+    PRIVATE
+        myproject::build_options
+        myproject::cxx_version
+)
+
+add_executable(labelsapp)
+
+set_target_properties(labelsapp PROPERTIES OUTPUT_NAME "labels")
+
+target_sources(
+    labelsapp
+    PRIVATE
+        "main.cpp"
+)
+
+target_link_libraries(
+    labelsapp
+    PRIVATE
+        labelslib
+        myproject::build_options
+        myproject::cxx_version
+)

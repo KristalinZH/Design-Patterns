@@ -1,0 +1,27 @@
+add_executable(unit-tests)
+
+target_link_libraries(
+    unit-tests
+    PRIVATE
+        labelslib
+        Catch2::Catch2WithMain
+        myproject::build_options
+        myproject::cxx_version
+)
+
+target_sources(
+    unit-tests
+    PRIVATE
+        "LabelsTests/SimpleLabelTests.cpp"
+        "LabelsTests/RichLabelTests.cpp"
+        "LabelsTests/LabelPrinterTests.cpp"
+        "TransformationsTests/CapitalizeTransformationTests.cpp"
+        "TransformationsTests/LeftTrimTransformationTests.cpp"
+        "TransformationsTests/RightTrimTransformationTests.cpp"
+        "TransformationsTests/NormalizeSpaceTransformationTests.cpp"
+        "TransformationsTests/DecorateTransformationTests.cpp"
+        "TransformationsTests/CensorTransformationTests.cpp"
+        "TransformationsTests/ReplaceTransformationTests.cpp"
+)
+
+catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)
