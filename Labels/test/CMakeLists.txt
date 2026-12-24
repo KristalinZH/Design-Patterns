@@ -22,6 +22,11 @@ target_sources(
         "TransformationsTests/DecorateTransformationTests.cpp"
         "TransformationsTests/CensorTransformationTests.cpp"
         "TransformationsTests/ReplaceTransformationTests.cpp"
+        "RandomGeneratorsTests/Mt19937RandomGeneratorTests.cpp"
+        "DecoratorsTests/TextTransformationDecoratorTests.cpp"
+        "DecoratorsTests/RandomTransformationDecoratorTests.cpp"
+        "DecoratorsTests/CyclingTransformationsDecoratorTests.cpp"
+        "DecoratorsTests/DecoratorRemovalTests.cpp"
 )
 
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)

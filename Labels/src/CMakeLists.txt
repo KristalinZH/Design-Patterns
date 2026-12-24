@@ -17,6 +17,12 @@ target_sources(
         "Transformations/DecorateTransformation.hpp"
         "Transformations/CensorTransformation.hpp"
         "Transformations/ReplaceTransformation.hpp"
+        "RandomGenerators/RandomGenerator.hpp"
+        "RandomGenerators/Mt19937RandomGenerator.hpp"
+        "Decorators/LabelDecoratorBase.hpp"
+        "Decorators/TextTransformationDecorator.hpp"
+        "Decorators/RandomTransformationDecorator.hpp"
+        "Decorators/CyclingTransformationsDecorator.hpp"
 
         "Labels/SimpleLabel.cpp"
         "Labels/RichLabel.cpp"
@@ -28,6 +34,11 @@ target_sources(
         "Transformations/DecorateTransformation.cpp"
         "Transformations/CensorTransformation.cpp"
         "Transformations/ReplaceTransformation.cpp"
+        "RandomGenerators/Mt19937RandomGenerator.cpp"
+        "Decorators/LabelDecoratorBase.cpp"
+        "Decorators/TextTransformationDecorator.cpp"
+        "Decorators/RandomTransformationDecorator.cpp"
+        "Decorators/CyclingTransformationsDecorator.cpp"
 )
 
 target_include_directories(
