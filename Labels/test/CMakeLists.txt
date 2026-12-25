@@ -27,6 +27,9 @@ target_sources(
         "DecoratorsTests/RandomTransformationDecoratorTests.cpp"
         "DecoratorsTests/CyclingTransformationsDecoratorTests.cpp"
         "DecoratorsTests/DecoratorRemovalTests.cpp"
+        "TransformationsTests/CompositeTransformationTests.cpp"
+        "LabelsTests/CustomLabelProxyTests.cpp"
+        "LabelsTests/HelpLabelTests.cpp"
 )
 
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)

@@ -23,6 +23,9 @@ target_sources(
         "Decorators/TextTransformationDecorator.hpp"
         "Decorators/RandomTransformationDecorator.hpp"
         "Decorators/CyclingTransformationsDecorator.hpp"
+        "Transformations/CompositeTransformation.hpp"
+        "Labels/CustomLabelProxy.hpp"
+        "Labels/HelpLabel.hpp"
 
         "Labels/SimpleLabel.cpp"
         "Labels/RichLabel.cpp"
@@ -39,6 +42,9 @@ target_sources(
         "Decorators/TextTransformationDecorator.cpp"
         "Decorators/RandomTransformationDecorator.cpp"
         "Decorators/CyclingTransformationsDecorator.cpp"
+        "Transformations/CompositeTransformation.cpp"
+        "Labels/CustomLabelProxy.cpp"
+        "Labels/HelpLabel.cpp"
 )
 
 target_include_directories(
