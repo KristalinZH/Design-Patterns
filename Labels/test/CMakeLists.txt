@@ -4,6 +4,7 @@ target_link_libraries(
     unit-tests
     PRIVATE
         labelslib
+        labelsapp_lib
         Catch2::Catch2WithMain
         myproject::build_options
         myproject::cxx_version
@@ -31,6 +32,8 @@ target_sources(
         "LabelsTests/CustomLabelProxyTests.cpp"
         "LabelsTests/HelpLabelTests.cpp"
         "FactoriesTests/CensorTransformationFactoryTests.cpp"
+        "AppTests/InteractiveLabelBuilderTests.cpp"
+        "AppTests/LabelApplicationTests.cpp"
 )
 
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)

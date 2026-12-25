@@ -62,6 +62,28 @@ target_link_libraries(
         myproject::cxx_version
 )
 
+add_library(labelsapp_lib STATIC)
+
+set_target_properties(labelsapp_lib PROPERTIES OUTPUT_NAME "labelsapp_lib")
+
+target_sources(
+    labelsapp_lib
+    PRIVATE
+        "App/InteractiveLabelBuilder.hpp"
+        "App/LabelApplication.hpp"
+        "App/InteractiveLabelBuilder.cpp"
+        "App/LabelApplication.cpp"
+)
+
+target_link_libraries(
+    labelsapp_lib
+    PUBLIC
+        labelslib
+    PRIVATE
+        myproject::build_options
+        myproject::cxx_version
+)
+
 add_executable(labelsapp)
 
 set_target_properties(labelsapp PROPERTIES OUTPUT_NAME "labels")
@@ -75,7 +97,7 @@ target_sources(
 target_link_libraries(
     labelsapp
     PRIVATE
-        labelslib
+        labelsapp_lib
         myproject::build_options
         myproject::cxx_version
 )
