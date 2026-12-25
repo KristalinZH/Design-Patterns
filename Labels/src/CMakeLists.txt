@@ -26,6 +26,7 @@ target_sources(
         "Transformations/CompositeTransformation.hpp"
         "Labels/CustomLabelProxy.hpp"
         "Labels/HelpLabel.hpp"
+        "Factories/CensorTransformationFactory.hpp"
 
         "Labels/SimpleLabel.cpp"
         "Labels/RichLabel.cpp"
@@ -45,6 +46,7 @@ target_sources(
         "Transformations/CompositeTransformation.cpp"
         "Labels/CustomLabelProxy.cpp"
         "Labels/HelpLabel.cpp"
+        "Factories/CensorTransformationFactory.cpp"
 )
 
 target_include_directories(

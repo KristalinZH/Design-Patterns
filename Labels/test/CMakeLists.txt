@@ -30,6 +30,7 @@ target_sources(
         "TransformationsTests/CompositeTransformationTests.cpp"
         "LabelsTests/CustomLabelProxyTests.cpp"
         "LabelsTests/HelpLabelTests.cpp"
+        "FactoriesTests/CensorTransformationFactoryTests.cpp"
 )
 
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)
