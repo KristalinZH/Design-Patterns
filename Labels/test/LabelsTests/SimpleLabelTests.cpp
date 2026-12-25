@@ -3,7 +3,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <memory>
 
-
 TEST_CASE("SimpleLabel returns its stored text", "[SimpleLabel]") {
     SimpleLabel label("some text");
     REQUIRE(label.getText() == "some text");
